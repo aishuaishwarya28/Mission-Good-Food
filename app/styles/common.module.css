@@ -1,0 +1,195 @@
+/* style.css */
+
+.bannerBg {
+  background-color: #DCFCE7;
+}
+
+.headercategory {
+  color: #166534;
+  font-weight: 500;
+}
+
+.generalcontainer {
+  font-family: "Quicksand";
+  Color: #FFFFFF;
+}
+
+.generalparagraph {
+  font-family: "Inter";
+  Color: #FFFFFF;
+}
+
+.shopbycategoriesheading {
+  font-family: "Quicksand";
+  font-size: 1.25rem;
+  Color: #06161C
+}
+
+.categoryName {
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-family: "Inter";
+  color: #2B2921;
+  text-align: center;
+  transition: color 0.2s;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+}
+
+.bestsellingheading {
+  font-family: "Quicksand";
+  font-size: 2rem;
+  color: #000000
+}
+
+.productName {
+  font-family: "Inter";
+  font-weight: 500;
+  Color: #0AA17D;
+
+}
+
+.productPrice {
+  font-family: "Inter";
+  font-weight: 600;
+  Color: #000000
+}
+
+.productDescription {
+  font-family: "Inter";
+  Color: #000000
+}
+
+.promotionText {
+  font-family: "Quicksand";
+  font-weight: 700;
+  Color: #FFFFFF;
+
+}
+
+.customizeHeading {
+  font-family: "Quicksand";
+  font-weight: 700;
+  Color: #000000;
+}
+
+.flourSelection {
+  font-family: "Quicksand";
+  font-weight: 700;
+  Color: #FFFFFF;
+}
+
+.flourContent {
+  font-family: "Inter";
+  font-weight: 600;
+  Color: #FFFFFF;
+}
+
+.exploreVarious {
+  font-family: "Quicksand";
+  font-weight: 700;
+  Color: #000000;
+}
+
+.healtherFamily {
+  font-family: "Quicksand";
+  font-weight: 700;
+  Color: #FFFFFF;
+}
+
+.bannerText {
+  font-family: "Quicksand";
+  Color: #000000;
+
+}
+
+.bannerheading {
+  font-family: "Quicksand";
+  Color: #2B8A3E;
+  font-weight: 350;
+
+}
+
+.cartTitle {
+  font-family: "Inter";
+  Color: #000000;
+}
+
+.cartPrice {
+  Color: #2B8A3E;
+}
+
+.productDetailName {
+  font-family: "Quicksand";
+  Color: #000000;
+  font-weight: 700;
+}
+
+.oneTimePurchase {
+  font-family: "Inter";
+  Color: #000000;
+  font-weight: 200;
+}
+
+.productDescription {
+  font-family: "Inter";
+  Color: #2B2921;
+  font-weight: 100;
+}
+
+.adminHeading {
+  font-family: "Inter";
+  Color: #2B2921;
+  font-weight: 700;
+}
+
+.dashboardHeading {
+  font-family: "Inter";
+  Color: #2B2921;
+  font-weight: 700;
+}
+
+.headerMenu {
+  font-family: "Inter";
+  Color: #000000;
+  font-weight: 200;
+}
+
+.summaryStyle {
+  font-family: "Inter";
+  Color:  #1C1C1C;
+  font-weight: 500;
+}
+
+.flourText {
+  font-family: "Quicksand";
+  Color:  #000000;
+  font-weight: 700;
+}
+
+.wishlistHeading {
+  font-family: "Quicksand";
+  Color:  #000000;
+  font-weight: 700; 
+}
+.communityEvent {
+   font-family: "Quicksand";
+   font-weight: 700;
+   Color:  #ffffff;
+}
+.bringingPeople {
+   font-family: "Quicksand";
+   font-weight: 700;
+    Color:  #4FA56F;
+}
+.momentEvents{
+   font-family: "Quicksand";
+   font-weight: 700;
+    Color:  #F472B6;
+}
+.joinFood{
+    font-family: "Quicksand";
+    font-weight: 700;
+    Color:  #ffffff;
+}

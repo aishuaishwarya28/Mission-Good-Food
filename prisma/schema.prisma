@@ -1,0 +1,328 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model AdminUser {
+  id        Int         @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String?
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("admin_users")
+}
+
+model Page {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  content     String?
+  excerpt     String?
+  status      PageStatus @default(draft)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  publishedAt DateTime?
+
+  // Relations
+  menuItems   MenuItem[]
+
+  @@map("pages")
+}
+
+model Menu {
+  id        String     @id @default(cuid())
+  name      String
+  type      MenuType
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  // Relations
+  items     MenuItem[]
+
+  @@map("menus")
+}
+
+model MenuItem {
+  id        String     @id @default(cuid())
+  label     String
+  type      MenuItemType
+  url       String?
+  order     Int        @default(0)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  // Relations
+  menuId    String
+  menu      Menu       @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  pageId    String?
+  page      Page?      @relation(fields: [pageId], references: [id], onDelete: SetNull)
+
+  @@map("menu_items")
+}
+
+enum PageStatus {
+  draft
+  published
+}
+
+enum MenuType {
+  header
+  footer
+}
+
+enum MenuItemType {
+  page
+  link
+}
+
+model User {
+  id          Int         @id @default(autoincrement())
+  hash        String      @unique @default(uuid())
+  phone       String      @unique                // required for OTP login
+  email       String?     @unique
+  name        String?
+  password    String?                              // hashed password (for email/password login)
+  wallet      Wallet?
+  addresses   Json?                               // store multiple addresses as JSON array
+
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  carts       Cart[]
+  orders      Order[]
+  @@index([phone])
+}
+
+model Cart {
+  id        Int         @id @default(autoincrement())
+  hash      String      @unique @default(uuid())
+  userId    Int?
+  user      User?       @relation(fields: [userId], references: [id])
+  status    CartStatus  @default(ACTIVE)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  items     CartItem[]
+}
+
+model CartItem {
+  id          Int      @id @default(autoincrement())
+  hash        String   @unique @default(uuid())
+  cartId      Int
+  cart        Cart     @relation(fields: [cartId], references: [id])
+
+  productId   Int?     // placeholder if Product model comes later
+  productName String
+  imageUrl    String?
+  price       Decimal
+  quantity    Int       @default(1)
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+enum CartStatus {
+  ACTIVE
+  CHECKEDOUT
+  ABANDONED
+}
+
+model Order {
+  id           Int      @id @default(autoincrement())
+  cwOrderNo    String?
+  hash         String   @unique @default(uuid())
+  userId       Int
+  user         User     @relation(fields: [userId], references: [id])
+  orderDetails Json
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("orders")
+}
+
+model Form {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  fields      String   // JSON string of FormField[]
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  submissions Submission[]
+}
+
+model Submission {
+  id          String   @id @default(cuid())
+  formId      String
+  formTitle   String
+  data        String   // JSON string of submission data
+  submittedAt DateTime @default(now())
+  
+  form        Form     @relation(fields: [formId], references: [id], onDelete: Cascade)
+  
+  @@index([formId])
+}
+
+model subscribers {
+    id          Int       @id @default(autoincrement())
+    name        String?
+    plan        Json
+    status      String?
+    startDate   DateTime  @default(now())
+    endDate     DateTime?
+    actions     status    @default(ACTIVE)  
+}
+
+model Product {
+  id              String   @id @default(cuid())
+
+  // Original ID from your system
+  externalId      String   @unique // mProductId e.g., "0690D6CE1B49402D938562F084CA2D17"
+
+  // Basic Info
+  value           String?   // "1007"
+  name            String
+  name2           String?   // long benefits/description
+  description     String?
+  shortDescription String?
+
+  slug            String?
+  categorySlug    String?
+  brandSlug       String?
+  parentCategorySlug String?
+
+  imageUrl        String?   // primary image
+
+  // Pricing & Status
+  salePrice       Decimal  @db.Decimal(12, 2)
+  listPrice       Decimal  @db.Decimal(12, 2)
+  taxRate         Int?
+  isBestSeller    Boolean  @default(false)
+  promoApplicable String?   // or Boolean if always Y/N
+  colorCode       String?
+  productionCenter String?
+
+  // Logistics
+  upc             String?
+  uomName         String?   // e.g., "Kilogram"
+  returnable      Boolean  @default(false)
+  returnDays      String?
+  shelfLife       String?
+
+  // Category Hierarchy
+  productCategoryName String?
+  productCategoryId   String?
+  parentCategory      String?
+  parentCategoryId    String?
+
+  brand               String?
+
+  varientFlag         String   @default("N") // 'Y' if this is a variant
+
+  // === SEO Fields ===
+  metaTitle           String?   // <title> tag and social share title
+  metaDescription     String?   // Meta description for SEO & social previews
+  metaKeywords        String?
+
+  // === Flattened Nested Data as JSON ===
+
+  // Multiple images
+  images          Json?     // Array of { imageurl: string, label: string }
+
+  // Product addons (size/weight options)
+  addons          Json?     // Array of objects like your product_addons array
+
+  // Product attributes (dynamic key-value)
+  attributes      Json?     // Array of { name: string, value: string }
+
+  // Variants (if any)
+  variants        Json?     // Array of variant objects
+
+  // Meta data (key-value pairs)
+  metaData        Json?     // Array of { key: string, value: string }
+
+  // Applicable pricing rules (processed)
+  applicablePricingRules Json? // Array of matched pricing rule objects
+
+  // Timestamps
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("products")
+}
+
+model Blogs {
+  id               String   @id @default(cuid())
+  title            String
+  description      Json?
+  slug             String   @unique
+  metaTitle        String
+  metaDescription  String 
+  images           String
+  author           String   // JSON string of FormField[]
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt 
+}
+
+enum status {
+    ACTIVE
+    PAUSED
+    CANCELLED
+    EXPIRED
+}
+
+
+model Wallet {
+  id           Int         @id @default(autoincrement())
+  hash        String      @unique @default(uuid())
+  userId        Int               @unique
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  balance      Float               @default(0)
+  transactions WalletTransaction[]
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  @@index([userId])
+}
+
+model WalletTransaction {
+  id            Int         @id @default(autoincrement())
+  walletId      Int
+  wallet        Wallet   @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  type          TransactionType
+  amount        Float
+  description   String
+  referenceId   String?
+  referenceType ReferenceType?
+  createdAt     DateTime @default(now())
+
+  @@index([walletId])
+  @@index([referenceId])
+  @@index([createdAt])
+}
+
+enum TransactionType {
+  CREDIT
+  DEBIT
+}
+
+enum ReferenceType {
+  ORDER
+  REFUND
+  SUBSCRIPTION
+  TOPUP
+  REWARD
+}

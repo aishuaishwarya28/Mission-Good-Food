@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<url><loc>https://mgfood-test.vercel.app/good-food-club/become-a-member</loc><lastmod>2026-01-27T12:08:33.201Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/good-food-club/community-events</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/good-food-club/recipes</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/account</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/blog</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/order-success</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/my-subscriptions</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/cart</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/subscriptions</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/login</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/subscriptions/success</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/wallet</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/good-food-club</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/success</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/checkout</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://mgfood-test.vercel.app/admin</loc><lastmod>2026-01-27T12:08:33.202Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+</urlset>
