@@ -1,9 +1,0 @@
-# *
-User-agent: *
-Allow: /
-
-# Host
-Host: https://mgfood-test.vercel.app/
-
-# Sitemaps
-Sitemap: https://mgfood-test.vercel.app/sitemap.xml
